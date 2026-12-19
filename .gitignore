@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+rotation.idx
+/data/*.db
+/data/*.db-*
+/evidence/*.db
+# Local model weights are not committed to Git.
+/models/*
+!/models/.gitkeep
+# Desktop app runtime data and build output.
+/data/webview/
+/data/vexar_settings.json
+/build/
+/dist/
+/.pytest_cache/
+/evidence/
+*.docx.bak

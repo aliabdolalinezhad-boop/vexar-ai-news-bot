@@ -1,0 +1,13 @@
+python-dotenv>=1.1,<2
+requests>=2.32,<3
+beautifulsoup4>=4.13,<5
+feedparser>=6.0,<7
+python-telegram-bot==22.8
+torch>=2.6,<3
+transformers>=5.6,<6
+sentencepiece>=0.2,<1
+safetensors>=0.4,<1
+pytest>=8,<10
+
+psutil>=6,<7
+pywebview>=6,<7
