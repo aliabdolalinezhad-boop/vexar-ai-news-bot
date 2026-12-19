@@ -1,13 +1,53 @@
 # Vexar News Bot
 
-## Desktop app (Windows)
+VEXAR AI NEWS BOT is a Windows desktop app that reads gaming and entertainment news, translates and rewrites the text with AI (local or online), and publishes it to a Telegram channel. It has its own window with a custom title bar. Close hides the app to the system tray, so it keeps running in the background.
 
 - **Author:** vegzam
 - **Report bugs:** aliabdolalinezhad@gmail.com
 - **GitHub:** https://github.com/vegzam
-- **Windows installer:** download `VexarAINewsBot_Setup.exe` from the GitHub Releases page.
+- **License:** MIT (see `LICENSE`). Third-party parts keep their own licenses (see `THIRD_PARTY_NOTICES.md`).
 
-The desktop app opens its own window with a custom title bar. Close hides the app to the system tray, so it keeps running in the background. Open the app again to bring the running window back.
+## How to install and run — English
+
+1. Open the **Releases** page on GitHub and download `VexarAINewsBot_Setup.exe`.
+2. Run `VexarAINewsBot_Setup.exe`. Windows asks for admin approval for a Defender exclusion; you can skip it.
+3. Start **VEXAR AI NEWS BOT** from the Start menu or the desktop shortcut.
+4. On first start, pick your language.
+5. Open the **System** page. Add your Telegram bot token, channel ID and tags.
+6. Choose the AI mode:
+   - **Online models:** pick a provider, paste a free API key, press **Test connection**, then **Save model settings**.
+   - **Local models:** pick model sizes, press **Save model settings**, then download the models.
+7. Use **Run now** on the Dashboard to publish one article.
+8. The **Close** button hides the app to the system tray. The app keeps running. Click the tray icon to open it again. Right-click the tray icon and choose **Quit** to stop the app.
+9. If the app is already open and you start it again, the running window comes to the front. Only one copy runs.
+
+## راهنمای نصب و اجرا — فارسی
+
+1. صفحه **Releases** در گیت‌هاب را باز کنید و فایل `VexarAINewsBot_Setup.exe` را دانلود کنید.
+2. فایل `VexarAINewsBot_Setup.exe` را اجرا کنید. ویندوز برای افزودن برنامه به استثناهای Defender اجازه ادمین می‌خواهد؛ می‌توانید رد کنید.
+3. برنامه **VEXAR AI NEWS BOT** را از منوی Start یا میانبر دسکتاپ باز کنید.
+4. در اولین اجرا، زبان خود را انتخاب کنید.
+5. به صفحه **سیستم** بروید و توکن ربات تلگرام، آیدی کانال و هشتگ‌ها را وارد کنید.
+6. حالت هوش مصنوعی را انتخاب کنید:
+   - **مدل آنلاین:** سرویس‌دهنده را انتخاب کنید، کلید API رایگان را جای‌گذاری کنید، **تست اتصال** را بزنید و سپس **ذخیره تنظیمات مدل** را بزنید.
+   - **مدل محلی:** اندازه مدل‌ها را انتخاب کنید، **ذخیره تنظیمات مدل** را بزنید و بعد مدل‌ها را دانلود کنید.
+7. در داشبورد دکمه **اجرای خط تولید** را بزنید تا یک خبر منتشر شود.
+8. دکمه **بستن** پنجره را در سینی سیستم (System Tray) پنهان می‌کند و برنامه در پس‌زمینه کار می‌کند. با کلیک روی آیکون سینی، پنجره دوباره باز می‌شود. برای بستن کامل، روی آیکون سینی کلیک راست کنید و **Quit** را بزنید.
+9. اگر برنامه باز است و دوباره آن را اجرا کنید، پنجره فعلی به جلو می‌آید و نسخه دوم اجرا نمی‌شود.
+
+## Установка и запуск — Русский
+
+1. Откройте страницу **Releases** на GitHub и скачайте `VexarAINewsBot_Setup.exe`.
+2. Запустите `VexarAINewsBot_Setup.exe`. Windows запросит права администратора для исключения в Defender; этот шаг можно пропустить.
+3. Откройте **VEXAR AI NEWS BOT** из меню «Пуск» или с ярлыка на рабочем столе.
+4. При первом запуске выберите язык.
+5. Откройте страницу **Система** и укажите токен Telegram-бота, ID канала и теги.
+6. Выберите режим ИИ:
+   - **Онлайн-модели:** выберите провайдера, вставьте бесплатный API-ключ, нажмите **Проверить соединение**, затем **Сохранить настройки модели**.
+   - **Локальные модели:** выберите размер моделей, нажмите **Сохранить настройки модели**, затем скачайте модели.
+7. На панели управления нажмите **Запустить конвейер**, чтобы опубликовать одну новость.
+8. Кнопка **Закрыть** скрывает окно в системный трей, и приложение продолжает работать в фоне. Нажмите на значок в трее, чтобы открыть окно снова. Для полного выхода нажмите правой кнопкой на значок в трее и выберите **Quit**.
+9. Если приложение уже открыто и вы запускаете его снова, текущее окно выходит вперёд. Вторая копия не запускается.
 
 ## درباره پروژه
 
