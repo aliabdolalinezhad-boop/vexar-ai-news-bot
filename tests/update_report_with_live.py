@@ -7,8 +7,16 @@ from docx.shared import Inches, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "گزارش_نهایی_Vexar_طبق_تمپلیت.docx"
 EVIDENCE = ROOT / "evidence" / "live" / "live_run_results.json"
+
+
+def _report_path() -> Path:
+    """Path to the professor report DOCX used during local runs.
+    This file is a university submission artifact and is not part of
+    this repository; it may exist on the local disk when a user runs
+    this helper manually. Returns the path regardless of whether the
+    file is present."""
+    return ROOT / "گزارش_نهایی_Vexar_طبق_تمپلیت.docx"
 
 
 def add_before(target, text: str, bold: bool = False, size: int | None = None):
@@ -40,12 +48,13 @@ def main() -> int:
         print("Run: python tests/live_evidence.py --category gaming --count 20 --publish")
         return 1
 
-    if not REPORT.exists():
-        print(f"Report DOCX not found: {REPORT}; skipping live-report update.")
+    report = _report_path()
+    if not report.exists():
+        print(f"Report DOCX not found: {report}; skipping live-report update.")
         return 0
 
     data = json.loads(EVIDENCE.read_text(encoding="utf-8"))
-    doc = Document(REPORT)
+    doc = Document(report)
     target = next((p for p in doc.paragraphs if p.text.strip().startswith("فصل ۵-")), None)
     if target is None:
         raise RuntimeError("Could not locate Chapter 5 heading")
@@ -127,8 +136,8 @@ def main() -> int:
 
     table = add_table_before(doc, target, ["شاخص", "نتیجه واقعی", "توضیح"], metric_rows)
 
-    doc.save(REPORT)
-    print(f"Updated report from live evidence: {REPORT}")
+    doc.save(report)
+    print(f"Updated report from live evidence: {report}")
     return 0
 
 
