@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.request
 from typing import Any
@@ -319,7 +320,7 @@ def online_chat(messages: list[dict[str, str]], max_tokens: int = 500) -> str:
                 "temperature": 0.2,
             }
         ).encode("utf-8")
-        data = _online_json(url, data=payload, api_key=config.ONLINE_API_KEY, timeout=180)
+        data = _online_json(url, data=payload, api_key=config.ONLINE_API_KEY, timeout=240)
         try:
             choice = data["choices"][0]
             message = choice["message"]
@@ -330,8 +331,8 @@ def online_chat(messages: list[dict[str, str]], max_tokens: int = 500) -> str:
             return text
         # Reasoning models may spend the whole budget on thinking. Retry once.
         finish = str(choice.get("finish_reason") or "")
-        if attempt == 0 and finish == "length" and budget < 4000:
-            budget = min(4000, max(budget * 2, 800))
+        if attempt == 0 and finish == "length" and budget < 6000:
+            budget = min(6000, max(budget * 2, 800))
             continue
         raise RuntimeError(
             "The online model returned no text. Pick another model or try again."
@@ -353,16 +354,26 @@ def _online_json(
     request = urllib.request.Request(
         url, data=data, headers=headers, method="POST" if data is not None else "GET"
     )
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = _error_body(exc)
-        raise RuntimeError(f"Online API error {exc.code}: {detail or exc.reason}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"Online API connection failed: {exc.reason}") from exc
-    except (OSError, ValueError) as exc:
-        raise RuntimeError(f"Online API connection failed: {exc}") from exc
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = _error_body(exc)
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(6 * (attempt + 1))
+                continue
+            raise RuntimeError(f"Online API error {exc.code}: {detail or exc.reason}") from exc
+        except urllib.error.URLError as exc:
+            if attempt < 2:
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise RuntimeError(f"Online API connection failed: {exc.reason}") from exc
+        except (OSError, ValueError) as exc:
+            if attempt < 2:
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise RuntimeError(f"Online API connection failed: {exc}") from exc
 
 
 def _error_body(exc: urllib.error.HTTPError) -> str:

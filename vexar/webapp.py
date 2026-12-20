@@ -701,6 +701,11 @@ class Handler(BaseHTTPRequestHandler):
 
 def create_server(host: str = "127.0.0.1", port: int = 8080) -> ThreadingHTTPServer:
     settings_store.apply_to_config()
+    # Create the articles table on a fresh install.
+    try:
+        db.init_db()
+    except sqlite3.Error:
+        pass
     try:
         downloader.auto_download_missing()
     except Exception:

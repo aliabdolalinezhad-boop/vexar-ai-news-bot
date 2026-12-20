@@ -114,7 +114,8 @@ def translate_text(text: str, language: str) -> str:
                     },
                     {"role": "user", "content": text},
                 ],
-                max_tokens=600,
+                # Reasoning models need room to think before the translation.
+                max_tokens=2500,
             )
             answer = normalize_for_language(answer, language)
             if answer:
@@ -237,7 +238,7 @@ def improve_with_llm(
             # Reasoning models need a large budget for thinking before the answer.
             answer = models.online_chat(
                 [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-                max_tokens=4000,
+                max_tokens=5000,
             )
             parsed = _parse_llm_answer(answer, lang, local_title, local_body, tags, category)
             if parsed is not None:
