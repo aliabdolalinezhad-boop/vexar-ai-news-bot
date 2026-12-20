@@ -16,7 +16,9 @@ def _report_path() -> Path:
     this repository; it may exist on the local disk when a user runs
     this helper manually. Returns the path regardless of whether the
     file is present."""
-    return ROOT / "گزارش_نهایی_Vexar_طبق_تمپلیت.docx"
+    # University submission artifact (DOCX). Not part of this repo.
+    # Local path only; file may exist on disk when the user runs this helper.
+    return ROOT / "report.docx"
 
 
 def add_before(target, text: str, bold: bool = False, size: int | None = None):
