@@ -10,6 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "گزارش_نهایی_Vexar_طبق_تمپلیت.docx"
 EVIDENCE = ROOT / "evidence" / "live" / "live_run_results.json"
 
+# The professor report DOCX is not part of this repo. This script only
+# updates it when it already exists on disk (for local runs); it never
+# creates or requires the file as a repository artifact.
+if not REPORT.exists():
+    REPORT = None
+
 
 def add_before(target, text: str, bold: bool = False, size: int | None = None):
     p = target.insert_paragraph_before(text)
@@ -39,6 +45,10 @@ def main() -> int:
         print(f"Missing live evidence: {EVIDENCE}")
         print("Run: python tests/live_evidence.py --category gaming --count 20 --publish")
         return 1
+
+    if REPORT is None:
+        print("Report DOCX not found on disk; skipping live-report update.")
+        return 0
 
     data = json.loads(EVIDENCE.read_text(encoding="utf-8"))
     doc = Document(REPORT)
