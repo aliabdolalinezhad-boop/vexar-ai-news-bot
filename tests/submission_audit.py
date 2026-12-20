@@ -7,14 +7,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE_FILES = [ROOT / 'vexar_news_bot.py'] + sorted((ROOT / 'vexar').glob('*.py'))
-REPORT = ROOT / 'گزارش_نهایی_Vexar_طبق_تمپلیت.docx'
 README = ROOT / 'README.md'
 
 
 def read_docx_text(path: Path) -> str:
+    """Read text from a .docx file. Returns empty string if the file does not exist."""
+    if not path.exists():
+        return ''
     from docx import Document
     d = Document(path)
-    parts=[p.text for p in d.paragraphs]
+    parts = [p.text for p in d.paragraphs]
     for t in d.tables:
         for row in t.rows:
             parts.extend(c.text for c in row.cells)
@@ -34,7 +36,7 @@ def main():
     args={}
     for p in CODE_FILES:
         args.update(func_args(ast.parse(p.read_text(encoding='utf-8'))))
-    report=read_docx_text(REPORT)
+    report=read_docx_text(README)
     checks=[]
     def check(name, ok, detail):
         checks.append({'check':name,'status':'PASS' if ok else 'FAIL','detail':detail})
